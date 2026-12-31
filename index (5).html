@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Новогодняя открытка!</title>
+<meta name="claude:search" content="Новогодняя открытка на русском: ввод имени открывает персональную страницу с интерактивным поздравлением. Красный фон, снег, рукописные заголовки.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{background:#B22222;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#B22222;color:#fff;font:18px/1.6 Montserrat,sans-serif;text-align:center;min-height:100svh;overflow-x:hidden}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px 18px;position:relative}
+h1{font:400 clamp(44px,11vw,92px)/1.15 'Great Vibes',cursive}
+p{max-width:620px}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;transition:all .5s ease-in-out}
+form{display:flex;flex-direction:column;align-items:center;gap:14px}
+input{font:inherit;color:#fff;background:transparent;border:2px solid #fff;border-radius:30px;padding:11px 20px;width:min(80vw,320px);text-align:center}
+.btn{background:#fff;color:#B22222;font-weight:600;border-radius:30px;padding:11px 40px}
+.btn:hover{transform:scale(1.07)}
+.goats{width:min(100%,520px);margin-top:auto;overflow:visible}
+.holly{position:fixed;width:clamp(75px,18vw,140px)}
+.tl{top:0;left:0}.tr{top:0;right:0;scale:-1 1}.bl{bottom:0;left:0;scale:1 -1}.br{bottom:0;right:0;scale:-1 -1}
+.branches{width:100%;display:flex;justify-content:space-around}
+.branches .fir{width:31%;max-width:260px}
+#heart{margin-top:-45px}
+.home main{padding-top:64px}
+#heart{width:min(94vw,440px)}
+#heart:hover{filter:brightness(1.2)}
+#heart svg{width:100%;overflow:visible}
+.right{transition:all .9s ease-in-out;transform:translateX(600px);opacity:0}
+#wish{animation:in 1.6s ease-in-out}
+#wish p+p,.center p+p{margin-top:12px}
+[hidden]{display:none}
+@keyframes in{from{opacity:0;translate:0 20px}}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:#fff;pointer-events:none;z-index:-1}
+.heartpage{isolation:isolate}
+.scene{position:relative;width:min(100%,520px);display:flex;justify-content:center;align-items:flex-end}
+.scene .tree{position:absolute;bottom:10%;right:0;width:65%}
+.lion{width:66%;position:relative;overflow:visible}
+#open{cursor:pointer;transition:filter .5s}
+#open:hover{filter:brightness(1.2)}
+.paw{animation:paw .45s ease-in-out infinite alternate}
+.two{animation-delay:-.45s}
+@keyframes paw{to{translate:0 22px}}
+.gifts{display:flex;align-items:flex-end;gap:6px}
+.gifts svg{width:clamp(38px,11vw,70px)}
+.scene .gifts{position:absolute;left:0;bottom:0;flex-direction:column}
+#modal{position:fixed;inset:0;z-index:10;background:#0008;display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;visibility:hidden;transition:all .5s ease-in-out}
+.box{position:relative;background:#fffaf2;color:#511;border-radius:20px;padding:40px 22px 16px;max-width:520px;max-height:92svh;overflow:auto;scale:.7;transition:all .5s ease-in-out}
+#modal.on{opacity:1;visibility:visible}
+#modal.on .box{scale:1}
+.box p{margin:10px 0}
+.box .fir{width:100%;height:50px}
+.small{font-size:14px;font-style:italic}
+#close{position:absolute;top:4px;right:14px;font-size:34px}
+.center{margin:auto 0;font-size:20px}
+.bottom{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.bottom .tree{width:min(38vw,220px)}
+.garland{display:flex;justify-content:space-around;border-top:3px solid #1b5e20}
+.garland i{width:12px;height:18px;border-radius:50%;animation:blink 1.4s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.25}}
+.snow{position:fixed;top:-12px;border-radius:50%;background:#fff;pointer-events:none;z-index:20;animation:fall linear infinite}
+@keyframes fall{33%{translate:18px 35vh}66%{translate:-16px 70vh}to{translate:0 108vh}}
+html{overflow-x:hidden;overflow-x:clip}
+.heartpage main{overflow:hidden}
+button,#open{touch-action:manipulation}
+.giftbtn{display:flex;flex-direction:column;align-items:center;margin:0 auto;padding:8px 16px}
+.giftbtn span{font-size:72px;line-height:1.2}
+.jump span,#open.jump{animation:jump .6s ease-in-out}
+@keyframes jump{20%{translate:-7px 0;rotate:-6deg}40%{translate:7px -18px;rotate:6deg}60%{translate:-5px -8px}80%{translate:4px 0}}
+.letter{background:#fffaf2;color:#511;border-radius:14px;padding:18px 20px;margin:12px auto 0;max-width:560px;box-shadow:0 12px 28px #0006;animation:fly .8s ease-in-out}
+@keyframes fly{from{opacity:0;scale:.3;translate:0 -60px;rotate:-6deg}}
+.env{font-size:40px}
+.fold{margin-top:12px;border:2px solid #B22222;color:#B22222;border-radius:30px;padding:7px 24px}
+.ira .scene{margin-top:36%}
+.ira .scene .tree{right:15%;width:70%;z-index:0}
+.ira .lion{z-index:1}
+.present{position:absolute;filter:drop-shadow(0 5px 5px #0005)}
+#journey{width:auto;max-width:100%;height:min(54svh,560px);aspect-ratio:4/5;flex:none;border-radius:16px}
+.story main{gap:8px;padding-top:12px;padding-bottom:12px}
+.story h1{font-size:clamp(40px,8svh,80px)}
+#room{width:min(100%,560px);height:auto}
+#cap{font-weight:600;min-height:5em}
+.hot{cursor:pointer}
+.hot:focus:not(:focus-visible){outline:none}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{0%,100%{opacity:.1;scale:.4}50%{opacity:1;scale:1.1}}
+.glow{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55}}
+.rock{transform-origin:90px 480px;animation:rock 2.6s ease-in-out infinite alternate}
+@keyframes rock{from{rotate:-4deg}to{rotate:5deg}}
+.boom{animation:boom 1.8s ease-out infinite}
+@keyframes boom{0%{scale:.1;opacity:0}20%{opacity:1}100%{scale:1.15;opacity:0}}
+#gran.jump{animation:jump .6s ease-in-out}
+.pop{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;padding:16px;background:#0007}
+.pop .letter{max-height:88svh;overflow:auto;margin:0}
+.pop p{margin-bottom:10px}
+.confetti{position:fixed;z-index:25;pointer-events:none}
+.branches{align-items:flex-start}
+.branches .fir{width:22%;max-width:200px}
+.branches .fir:nth-child(2){width:54%;max-width:480px}
+.spark.mini{width:4px;height:4px;box-shadow:0 0 6px 2px #fff;z-index:30}
+#heart path{transition:opacity 1.2s ease-in-out,transform .9s ease-in-out}
+.whole{opacity:0;pointer-events:none}
+.joined path[fill]{opacity:0!important}
+.joined path.whole{opacity:1!important}
+</style></head><body><div id="app"></div>
+<script>
+const R=Math.random,all=s=>document.querySelectorAll(s),$=s=>document.querySelector(s);
+const colors=['#ffd766','#3aa0ff','#e5252f','#c77dff','#11a7a0'];
+for(let i=0;i<25;i++){
+  const f=document.createElement('div'),s=4+R()*6,d=10+R()*10;
+  f.className='snow';
+  f.style.cssText=`left:${R()*100}%;width:${s}px;height:${s}px;opacity:${.3+R()*.4};animation-duration:${d}s;animation-delay:${-R()*d}s`;
+  document.body.append(f);
+}
+const CARDS={
+  elena:{hash:'#elena',title:'С Новым Годом!',giftEnabled:false},
+  grisha:{hash:'#grisha',title:'С Новым Годом!',giftEnabled:false},
+  ira:{hash:'#ira',title:'С Новым Годом, моя любовь!',giftEnabled:true},
+  nastya:{hash:'#nastya',title:'С Новым Годом!',giftEnabled:false},
+  galina:{hash:'#galina',title:'С Новым Годом!',giftEnabled:false,
+    message:'Крепкого здоровья, бодрости и бесконечного счастья! Пусть каждый день приносит тепло, спокойствие, уют и поводы для улыбки, а рядом всегда будут любящие близкие. Желаем, чтобы новый год был бережным, светлым и полным добрых чудес!'}
+};
+const ALIASES={
+  elena:['елена','лена','еленочка','леночка','elena','lena'],
+  grisha:['григорий','гриша','гришенька','гриня','grigoriy','grigory','grisha'],
+  ira:['ира','ирина','мама','ирочка','мамочка','ira','irina','mama'],
+  nastya:['настя','анастасия','настенька','настюша','настюха','nastya','anastasia'],
+  galina:['галина','галя','галочка','галюша','бабушка галя','galina','galya']
+};
+const ROOTS={elena:['елен','леноч'],grisha:['гриш','григор'],ira:['ириноч','ирочк','мамоч'],nastya:['настен','настюш','анастас'],galina:['галин','галоч','галюш']};
+const normalize=v=>v.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
+function findKey(v){
+  const n=normalize(v);
+  for(const k in ALIASES)if(k===n||ALIASES[k].includes(n))return k;
+  if(n.length<3)return null;
+  const hit=Object.keys(ALIASES).filter(k=>ALIASES[k].some(a=>a.startsWith(n))||ROOTS[k].some(r=>n.startsWith(r)&&!n.includes(' ')));
+  return hit.length===1?hit[0]:null;
+}
+function wrapGift(el){
+  el.innerHTML=`<button type="button" class="giftbtn" aria-expanded="false"><span>🎁</span>Нажми на подарок</button><div class="letter" hidden><div class="env">💌</div>${el.innerHTML}<button type="button" class="fold">Свернуть</button></div>`;
+  const g=el.querySelector('.giftbtn'),l=el.querySelector('.letter');
+  let busy=false;
+  const fold=()=>{l.hidden=true;g.setAttribute('aria-expanded','false')};
+  g.onclick=()=>{
+    if(busy)return;
+    if(!l.hidden)return fold();
+    busy=true;g.classList.add('jump');
+    setTimeout(()=>{g.classList.remove('jump');busy=false;l.hidden=false;g.setAttribute('aria-expanded','true');l.scrollIntoView({block:'nearest',behavior:'smooth'})},600);
+  };
+  el.querySelector('.fold').onclick=fold;
+}
+const NS=(x,y,w,c)=>`<path d="M${x} ${y-w}Q${x} ${y} ${x+w} ${y}Q${x} ${y} ${x} ${y+w}Q${x} ${y} ${x-w} ${y}Q${x} ${y} ${x} ${y-w}Z" fill="${c}"/>`;
+const ball=(x,y,r,c)=>`<path d="M${x} ${y-r-7}v7" stroke="#ffd766" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r/3}" cy="${y-r/3}" r="${r/4}" fill="#fff9"/>`;
+function fluffy(cx,top,w,bottom,tiers){
+  let h='';const step=(bottom-top)/tiers;
+  for(let i=tiers-1;i>=0;i--){
+    const y=top+i*step,b=y+step*1.45,half=w*(i+1.3)/(tiers+.3)/2;
+    h+=`<path d="M${cx} ${y}L${cx+half} ${b}Q${cx+half/2} ${b-16} ${cx} ${b}Q${cx-half/2} ${b-16} ${cx-half} ${b}Z" fill="${i%2?'#146332':'#1a7a3d'}"/>`;
+    for(let n=0;n<(i+2)*16;n++){const t=.25+R()*.75,x=cx+(R()*2-1)*half*t,yy=y+(b-y)*t-6;
+      h+=`<path d="M${x} ${yy}l${x<cx?-7:7} 9" stroke="${['#0f4d27','#3fa45b','#2b8f68'][n%3]}" stroke-width="2.5" stroke-linecap="round"/>`}
+  }
+  return h;
+}
+function giftBox(x,y,w,c,r){return `<g transform="translate(${x} ${y}) scale(${w/60})"><path d="M-24-18h48v40h-24h-24z" fill="${c}"/><path d="M-28-24h56v11h-56z" fill="${c}" stroke="#0003" stroke-width="2"/><path d="M0-24v46M0-24C-28-48-22-18 0-24C22-18 28-48 0-24" stroke="${r}" stroke-width="5" fill="none"/></g>`}
+function popup(html){
+  const p=document.createElement('div');p.className='pop';
+  p.innerHTML=`<div class="letter">${html}<button type="button" class="fold">Свернуть</button></div>`;
+  p.querySelector('.fold').onclick=()=>p.remove();
+  $('#app').append(p);
+}
+function tap(el,fn){el.onclick=fn;el.onkeydown=e=>{if(e.key==='Enter')fn()}}
+function nastyaScene(){
+  const svg=$('#journey'),cap=$('#cap');
+  let facets='';
+  const pt=(i,r)=>{const a=i*Math.PI/5-Math.PI/2;return`${200+Math.cos(a)*r} ${95+Math.sin(a)*r}`};
+  for(let i=0;i<10;i++)facets+=`<path d="M200 95L${pt(i,i%2?36:82)}L${pt(i+1,i%2?82:36)}Z" fill="${i%2?'#e8a317':'#ffe27a'}" stroke="#fff3b0"/>`;
+  let h='<path d="M172 870h56v175h-56z" fill="#6b4226"/>'+fluffy(200,140,390,860,7);
+  [[165,255,'#e5252f'],[240,310,'#3aa0ff'],[140,390,'#c77dff'],[260,430,'#e5252f'],[105,580,'#3aa0ff'],[300,600,'#ffd766'],[150,690,'#e5489a'],[265,720,'#11a7a0'],[90,800,'#ffd766'],[315,810,'#c77dff']].forEach(a=>h+=ball(a[0],a[1],13,a[2]));
+  h+='<path id="trail" pathLength="1" d="M200 140C120 220 110 260 200 290S300 370 210 390S110 440 180 465S220 470 200 488" fill="none" stroke="#ffe27a" stroke-width="6" stroke-linecap="round"/><g id="dust"></g>';
+  h+=`<g id="goat" class="hot" tabindex="0" role="button" aria-label="Игрушка козочка"><path d="M200 486v18" stroke="#ffd766" stroke-width="3"/><circle cx="200" cy="550" r="48" fill="#b3121f" stroke="#ffd766" stroke-width="5"/><path d="M184 530Q158 495 160 532M216 530Q242 495 240 532" stroke="#ffd766" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="550" rx="23" ry="28" fill="#ff8a3d"/><path d="M179 538l-22 6 22 9zM221 538l22 6-22 9zM190 575l10 20 10-20z" fill="#ffb454"/><ellipse cx="200" cy="565" rx="13" ry="10" fill="#ffd9ae"/><path d="M188 542h7M205 542h7M194 567q6 5 12 0" stroke="#41160a" stroke-width="4" fill="none"/></g>`;
+  h+=`<g id="present" class="hot" tabindex="0" role="button" aria-label="Подарок"><text x="290" y="940" text-anchor="middle" fill="#fff" stroke="#08351a" stroke-width="5" paint-order="stroke" font-size="24" font-weight="600">Нажми на меня!</text>${giftBox(290,1000,90,'#fff','#d9a520')}<path d="M265 994l7 7-7 7-7-7zM315 994l7 7-7 7-7-7zM272 1017l4 4-4 4-4-4zM308 1017l4 4-4 4-4-4z" fill="#d9a520"/></g>`;
+  h+=`<g id="star" class="hot" tabindex="0" role="button" aria-label="Золотая звезда"><circle class="glow" cx="200" cy="95" r="92" fill="#ffd766" opacity=".25"/>${facets}${NS(200,95,30,'#fff8d0')}`;
+  for(let i=0;i<16;i++)h+=`<g class="twinkle" style="animation-delay:${-R()*2.4}s">${NS(110+R()*180,15+R()*165,4+R()*8,'#fff')}</g>`;
+  svg.innerHTML=h+'</g>';
+  const trail=svg.querySelector('#trail'),len=trail.getTotalLength();
+  trail.style.strokeDasharray=1;trail.style.strokeDashoffset=1;
+  let y=0,step=1;
+  const move=(to,ms,each,done)=>{const from=y,t0=performance.now();const f=now=>{if(!svg.isConnected)return;const t=Math.min(1,(now-t0)/ms),e=t*t*(3-2*t);y=from+(to-from)*e;svg.setAttribute('viewBox',`0 ${y} 400 500`);each&&each(e);t<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)};
+  tap(svg.querySelector('#star'),()=>{
+    if(step!==1)return;step=0;cap.textContent='';
+    let n=0;
+    move(260,3200,e=>{trail.style.strokeDashoffset=1-e;const p=trail.getPointAtLength(len*e);if(n++%3===0)svg.querySelector('#dust').insertAdjacentHTML('beforeend',`<g class="twinkle">${NS(p.x+R()*30-15,p.y+R()*30-15,4+R()*7,'#ffe27a')}</g>`)},
+      ()=>{step=2;cap.textContent='Символ года: огненная козочка! Год доброты, творчества и решимости, но какой он может быть у тебя? Нажми, чтобы узнать!'});
+  });
+  tap(svg.querySelector('#goat'),()=>{if(step!==2)return;step=3;cap.textContent='';move(560,2200)});
+  tap(svg.querySelector('#present'),()=>{if(step===3&&!$('.pop'))popup('<p>В этом году не жди, пока жизнь изменится сама. Садись за руль, выбирай свой маршрут и помни: ты не пассажир своей судьбы, ты её главный водитель!</p><p>Твоя воля, решительность и стремление способны преодолеть любые преграды. Ведь когда человек познаёт силу воли, а не волю к силе, перед ним открываются любые вершины. Пусть это стремление всегда ведёт тебя вперёд!</p>')});
+}
+function galinaScene(){
+  const svg=$('#room');
+  let h='<path d="M0 440h400v80H0z" fill="#7a3b22"/><rect x="120" y="20" width="160" height="170" rx="8" fill="#0b1640" stroke="#f3d9a4" stroke-width="10"/>';
+  [[170,75,0],[235,105,.6],[180,140,1.2]].forEach(([x,y,d])=>{let l='';for(let i=0;i<14;i++){const a=i*.449;l+=`M${x+Math.cos(a)*9} ${y+Math.sin(a)*9}L${x+Math.cos(a)*36} ${y+Math.sin(a)*36}`}h+=`<path class="boom" d="${l}" stroke="#ffd766" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5" style="animation-delay:${d}s;transform-origin:${x}px ${y}px"/>`});
+  h+='<path d="M200 20v170M120 105h160" stroke="#f3d9a4" stroke-width="5"/>';
+  h+=fluffy(340,190,120,420,4)+'<path d="M321 430h18v25h-18z" fill="#6b4226"/>';
+  [[322,260,'#ffd766'],[345,305,'#3aa0ff'],[305,335,'#e5489a'],[355,375,'#c77dff'],[310,400,'#ffd766']].forEach(a=>h+=ball(a[0],a[1],8,a[2]));
+  h+='<path d="M330 172l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd766"/>'+giftBox(295,462,46,'#1f6fd6','#fff')+giftBox(370,465,40,'#f2b51d','#e5252f')+giftBox(338,478,44,'#8e44ad','#ffd766');
+  h+=`<g class="rock"><path d="M15 470Q85 505 165 468M40 478L45 385M130 481L125 385M38 390V240q27-20 55 0" stroke="#c88a4b" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M38 395h105" stroke="#c88a4b" stroke-width="13"/>
+  <path d="M55 390L68 290h50l22 100z" fill="#6b4fa0"/><path d="M108 388h24v60M94 390h20v60" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M62 300q31-26 66 0l-33 48z" fill="#e8a0b4"/>
+  <path d="M75 232Q50 205 55 240M115 232Q140 205 135 240" stroke="#e9c46a" stroke-width="7" fill="none"/><ellipse cx="95" cy="260" rx="31" ry="35" fill="#fff"/><path d="M68 252l-28 8 28 10zM122 252l28 8-28 10z" fill="#fff"/><path d="M66 243q29-36 58 0q-29-13-58 0z" fill="#e5252f"/>
+  <g fill="none" stroke="#333" stroke-width="3"><circle cx="83" cy="256" r="10"/><circle cx="107" cy="256" r="10"/><path d="M93 256h4M88 278q7 6 14 0"/></g><g fill="#333"><circle cx="83" cy="256" r="3"/><circle cx="107" cy="256" r="3"/></g>
+  <circle cx="108" cy="352" r="14" fill="#11a7a0"/><path d="M80 335l45 28M125 335l-45 28" stroke="#ddd" stroke-width="3"/></g>`;
+  h+=`<g id="gran" class="hot" tabindex="0" role="button" aria-label="Открыть подарок"><text x="218" y="405" text-anchor="middle" fill="#fff" font-size="22" font-weight="600">открой меня!</text>${giftBox(218,465,70,'#2eaf5d','#ffd766')}</g>`;
+  svg.innerHTML=h;
+  const colors2=['#ffd766','#ff4d6d','#4dd2ff','#7dff8a','#d98cff','#ff9f43'];
+  svg.querySelectorAll('.boom').forEach((b,i)=>{let n=i*2;b.style.stroke=colors2[n];b.onanimationiteration=()=>b.style.stroke=colors2[++n%6]});
+  const g=svg.querySelector('#gran');let busy=false;
+  tap(g,()=>{
+    if(busy||$('.pop'))return;busy=true;g.classList.add('jump');
+    setTimeout(()=>{busy=false;g.classList.remove('jump');if(!svg.isConnected)return;
+      const r=g.getBoundingClientRect();
+      for(let i=0;i<60;i++){const c=document.createElement('i');c.className='confetti';
+        c.innerHTML=`<svg width="16" height="28" viewBox="0 0 16 28"><path d="M8 1C20 5-4 9 8 13S-4 21 8 27" stroke="${colors2[i%6]}" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+        c.style.left=r.x+r.width/2+'px';c.style.top=r.y+r.height/2+'px';document.body.append(c);
+        const dx=R()*360-180,up=-120-R()*300;
+        c.animate([{transform:'none',opacity:1},{transform:`translate(${dx*.7}px,${up}px) rotate(${R()*600}deg)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${up+350}px) rotate(${R()*1100}deg)`,opacity:0}],{duration:2200+R()*900,easing:'ease-out',fill:'forwards'}).onfinish=()=>c.remove()}
+      popup(`<p>${CARDS.galina.message}</p>`);
+    },600);
+  });
+}
+function init(){
+all('.holly').forEach(h=>{
+  const n=+h.dataset.berries||2;
+  const leaf='M10 10Q35 5 40 22Q55 18 60 35Q78 34 90 60Q65 62 60 75Q45 62 38 68Q36 50 20 48Q28 32 10 10Z';
+  h.innerHTML=`<svg viewBox="0 0 100 100"><g fill="#1f7a35" stroke="#0f4d20" stroke-width="2"><path d="${leaf}"/><path d="${leaf}" transform="rotate(35 10 10)"/></g><g fill="#ff2b3a" stroke="#fff">${[[24,24],[38,30],[27,40]].slice(0,n).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8"/>`).join('')}</g></svg>`;
+});
+all('.fir').forEach(f=>{
+  f.setAttribute('viewBox','0 0 200 80');
+  let h='<path d="M0 25Q100 40 200 25" stroke="#5d3a1a" stroke-width="5" fill="none"/>';
+  for(let x=5;x<200;x+=4)for(const dy of[-18,22,38])
+    h+=`<path d="M${x} 31l${R()*24-12} ${dy*(.5+R()*.6)}" stroke="${['#14532d','#66bb6a','#0f9d6e'][Math.floor(R()*3)]}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(f.closest('.box'))for(let i=0;i<5;i++)h+=`<circle cx="${20+i*40}" cy="${42+i%2*8}" r="9" fill="${colors[i]}"/>`;
+  f.innerHTML=h;
+});
+all('.tree').forEach(t=>{
+  t.setAttribute('viewBox','0 0 200 260');
+  let h='<path d="M88 220h24v35H88z" fill="#6b4226"/><path d="M100 30L150 100H128L170 160H142L190 225H10L58 160H30L72 100H50Z" fill="#17692f"/><path d="M100 4l8 18 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#ffd766"/>';
+  [[95,75],[115,95],[80,125],[125,140],[100,165],[60,195],[145,200],[100,205]].forEach(([x,y],i)=>h+=`<circle cx="${x}" cy="${y}" r="8" fill="${colors[i%5]}" style="animation:blink ${1+R()}s ease-in-out infinite alternate"/>`);
+  t.innerHTML=h;
+});
+const around=$('.around');
+  if(around){
+    // [left %, bottom %, width %, box, ribbon, layer]
+    around.outerHTML=[[3,17,15,'#1f6fd6','#fff',0],[17,20,13,'#f2b51d','#fff',0],[27,15,14,'#8e44ad','#ffd766',0],[60,15,14,'#11a7a0','#fff',0],[70,21,13,'#e5489a','#fff',0],[82,17,15,'#2eaf5d','#ffd766',0],
+      [1,0,17,'#2eaf5d','#fff',2],[18,0,15,'#e5252f','#ffd766',2],[68,0,15,'#f2b51d','#e5252f',2],[82,0,17,'#1f6fd6','#ffd766',2]]
+    .map(([x,y,w,c,r,z])=>`<svg class="present" viewBox="0 0 60 60" aria-hidden="true" style="left:${x}%;bottom:${y}%;width:${w}%;z-index:${z}"><path d="M6 20h48v38H6z" fill="${c}"/><path d="M3 17h54v11H3z" fill="${c}" stroke="#0003" stroke-width="2"/><path d="M30 17v41M30 17C6-5 8 26 30 17C52 26 54-5 30 17" stroke="${r}" stroke-width="5" fill="none"/></svg>`).join('');
+  }
+all('.gifts').forEach(g=>g.innerHTML=[2,1].map(i=>`<svg viewBox="0 0 60 60"><path d="M6 20h48v38H6z" fill="${colors[i+(document.body.className==='nastya'?2:0)]}"/><path d="M30 20v38M30 20C4-4 6 30 30 20C54 30 56-4 30 20" stroke="#fff" stroke-width="5" fill="none"/></svg>`).join(''));
+const garland=$('.garland');
+if(garland)for(let i=0;i<14;i++)garland.innerHTML+=`<i style="background:${colors[i%5]};animation-delay:${-R()*2}s"></i>`;
+
+if($('#form'))$('#form').onsubmit=e=>{
+  e&&e.preventDefault();
+  const k=findKey($('#name').value);
+  if(k)location.hash=CARDS[k].hash;
+  else $('#msg').textContent='Не нашла такую открытку, проверь написание или попробуй другое имя';
+};
+if($('#heart')){
+  const heart=$('#heart'),svg=heart.querySelector('svg'),wish=$('#wish'),hint=$('#hint');
+  const mid=all('.branches .fir')[1];
+  mid.setAttribute('viewBox','0 0 200 90');
+  mid.insertAdjacentHTML('beforeend',ball(18,48,8,'#ffd766')+ball(42,62,9,'#3aa0ff')+ball(68,54,7,'#e5489a')+ball(138,56,8,'#c77dff')+ball(162,66,9,'#11a7a0')+ball(184,46,7,'#fff')+NS(55,28,9,'#ffe27a')+NS(150,27,9,'#ffe27a')+giftBox(122,66,17,'#2eaf5d','#ffd766'));
+  svg.insertAdjacentHTML('beforeend','<path class="whole" d="M150 60C130 20 60 30 60 90C60 135 110 165 150 190C190 165 240 135 240 90C240 30 170 20 150 60Z" fill="#7a0818" stroke="#ffb3b3" stroke-width="3"/>');
+  let step=0;
+  heart.onclick=()=>{
+    if(step>=3)return;
+    step++;
+    const r=$('.right');
+    r.style.transform=`translateX(${[0,120,20,0][step]}px)`;
+    r.style.opacity=1;
+    hint.textContent=['','Есть контакт! Вторая половинка уже спешит ✨','Совсем близко… остался один шаг! 💞',''][step];
+    if(step<3)return;
+    setTimeout(()=>{if(!svg.isConnected)return;svg.classList.add('joined');sparks(svg)},900);
+    setTimeout(()=>{if(wish.isConnected)wish.hidden=false},3400);
+  };
+}
+function sparks(svg){
+  const b=svg.getBoundingClientRect(),k=b.width/300;
+  for(let i=0;i<36;i++){
+    const e=document.createElement('i'),a=R()*6.28,d=12+R()*40;
+    e.className='spark mini';e.style.left=b.left+(150+R()*16-8)*k+'px';e.style.top=b.top+(60+R()*130)*k+'px';
+    document.body.append(e);
+    e.animate([{opacity:0},{opacity:1,offset:.2},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:0}],{duration:900+R()*900,delay:R()*500,easing:'ease-out',fill:'both'}).onfinish=()=>e.remove();
+  }
+}
+function firework(){
+  const b=$('#heart').getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+  for(let i=0;i<60;i++){
+    const s=document.createElement('i'),a=R()*6.28,d=100+R()*150;
+    s.className='spark';s.style.left=x+'px';s.style.top=y+'px';
+    document.body.append(s);
+    s.animate([{opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:0}],{duration:1500,easing:'ease-out',fill:'forwards'}).onfinish=()=>s.remove();
+  }
+}
+if($('#modal')){
+  const m=$('#modal'),show=v=>m.classList.toggle('on',v);
+  $('#open').onclick=()=>{$('#open').classList.add('jump');setTimeout(()=>{$('#open')?.classList.remove('jump');show(true)},600)};
+  $('#open').onkeydown=e=>{if(e.key==='Enter')show(true)};
+  $('#close').onclick=()=>show(false);
+  m.onclick=e=>{if(e.target===m)show(false)};
+  addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+}
+if($('#form')){
+  const go=e=>{e.preventDefault();$('#form').onsubmit()};
+  $('#form .btn').type='button';$('#form .btn').onclick=go;
+  $('#name').onkeydown=e=>{if(e.key==='Enter')go(e)};
+}
+}
+const PAGES={"home": ["home", "<div class=\"holly tl\"></div><div class=\"holly tr\"></div><div class=\"holly bl\"></div><div class=\"holly br\" data-berries=\"3\"></div>\n<main><h1>Новогодняя открытка!</h1><p>Напиши своё имя</p>\n<form id=\"form\"><input id=\"name\" aria-label=\"Имя\" autocomplete=\"off\"><button class=\"btn\">Открыть</button></form>\n<p id=\"msg\" aria-live=\"polite\"></p>\n<svg class=\"goats\" viewBox=\"0 0 360 260\" role=\"img\" aria-label=\"Козочки жонглируют подарками\"><g transform=\"translate(60 200)\"><path d=\"M-22 25v28M-8 30v25M10 30v25M22 25v28\" stroke=\"#fff\" stroke-width=\"7\"/><ellipse cy=\"20\" rx=\"30\" ry=\"19\" fill=\"#fff\"/><path d=\"M-12-22Q-28-38-30-18M12-22Q28-38 30-18\" stroke=\"#e9c46a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cy=\"-10\" rx=\"18\" ry=\"19\" fill=\"#fff\"/><path d=\"M-15-14l-20 5 18 8zM15-14l20 5-18 8zM-6 7l6 17 6-17z\" fill=\"#fff\"/><g fill=\"#222\"><circle cx=\"-7\" cy=\"-13\" r=\"3\"/><circle cx=\"7\" cy=\"-13\" r=\"3\"/></g><path d=\"M-6-1q6 6 12 0\" stroke=\"#222\" stroke-width=\"2\" fill=\"none\"/></g><g transform=\"translate(180 115)\"><path d=\"M-22 25v28M-8 30v25M10 30v25M22 25v28\" stroke=\"#fff\" stroke-width=\"7\"/><ellipse cy=\"20\" rx=\"30\" ry=\"19\" fill=\"#fff\"/><path d=\"M-12-22Q-28-38-30-18M12-22Q28-38 30-18\" stroke=\"#e9c46a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cy=\"-10\" rx=\"18\" ry=\"19\" fill=\"#fff\"/><path d=\"M-15-14l-20 5 18 8zM15-14l20 5-18 8zM-6 7l6 17 6-17z\" fill=\"#fff\"/><g fill=\"#222\"><circle cx=\"-7\" cy=\"-13\" r=\"3\"/><circle cx=\"7\" cy=\"-13\" r=\"3\"/></g><path d=\"M-6-1q6 6 12 0\" stroke=\"#222\" stroke-width=\"2\" fill=\"none\"/></g><g transform=\"translate(300 200)\"><path d=\"M-22 25v28M-8 30v25M10 30v25M22 25v28\" stroke=\"#fff\" stroke-width=\"7\"/><ellipse cy=\"20\" rx=\"30\" ry=\"19\" fill=\"#fff\"/><path d=\"M-12-22Q-28-38-30-18M12-22Q28-38 30-18\" stroke=\"#e9c46a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cy=\"-10\" rx=\"18\" ry=\"19\" fill=\"#fff\"/><path d=\"M-15-14l-20 5 18 8zM15-14l20 5-18 8zM-6 7l6 17 6-17z\" fill=\"#fff\"/><g fill=\"#222\"><circle cx=\"-7\" cy=\"-13\" r=\"3\"/><circle cx=\"7\" cy=\"-13\" r=\"3\"/></g><path d=\"M-6-1q6 6 12 0\" stroke=\"#222\" stroke-width=\"2\" fill=\"none\"/></g><g><path d=\"M-14-11h28v25h-28z\" fill=\"#e5252f\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M0-11v25M0-11C-18-30-18-6 0-11C18-6 18-30 0-11\" stroke=\"#ffd766\" stroke-width=\"3\" fill=\"none\"/><animateMotion dur=\"3.6s\" begin=\"-0.0s\" repeatCount=\"indefinite\" path=\"M60 185Q95 40 180 95Q265 40 300 185Q180 70 60 185\"/></g><g><path d=\"M-14-11h28v25h-28z\" fill=\"#43c463\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M0-11v25M0-11C-18-30-18-6 0-11C18-6 18-30 0-11\" stroke=\"#ffd766\" stroke-width=\"3\" fill=\"none\"/><animateMotion dur=\"3.6s\" begin=\"-1.2s\" repeatCount=\"indefinite\" path=\"M60 185Q95 40 180 95Q265 40 300 185Q180 70 60 185\"/></g><g><path d=\"M-14-11h28v25h-28z\" fill=\"#11a7a0\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M0-11v25M0-11C-18-30-18-6 0-11C18-6 18-30 0-11\" stroke=\"#ffd766\" stroke-width=\"3\" fill=\"none\"/><animateMotion dur=\"3.6s\" begin=\"-2.4s\" repeatCount=\"indefinite\" path=\"M60 185Q95 40 180 95Q265 40 300 185Q180 70 60 185\"/></g></svg></main>", "Новогодняя открытка!"], "grisha": ["heartpage", "<main><h1>С Новым Годом!</h1><p>Чтобы открыть пожелание, нужно одновременно нажать на половинки и соединить сердце!</p>\n<div class=\"branches\"><svg class=\"fir\"></svg><svg class=\"fir\"></svg><svg class=\"fir\"></svg></div>\n<button id=\"heart\" aria-label=\"Половинка сердца\"><svg viewBox=\"0 0 300 210\">\n<path d=\"M110 -20V55\" stroke=\"#ffe9b0\" stroke-width=\"2\"/>\n<path d=\"M150 60C130 20 60 30 60 90C60 135 110 165 150 190L138 160L162 130L138 100Z\" fill=\"#7a0818\" stroke=\"#ffb3b3\" stroke-width=\"3\"/>\n<path class=\"right\" d=\"M150 60C170 20 240 30 240 90C240 135 190 165 150 190L138 160L162 130L138 100Z\" fill=\"#7a0818\" stroke=\"#ffb3b3\" stroke-width=\"3\"/></svg></button>\n<p id=\"hint\" aria-live=\"polite\"></p>\n<div id=\"wish\" hidden><p>Любовь теперь парит в воздухе ещё сильнее!</p><p>Когда люди познают силу любви, а не любовь к силе, тогда наступает процветание. Желаем, чтобы эта сила и дальше вела вас вперёд — к новым мечтам, новым открытиям и новым радостям!</p><p>У тебя всё получится!🎄</p></div></main>", "С Новым Годом!"], "ira": ["ira", "<main><h1>С Новым Годом, моя любовь!</h1>\n<div class=\"scene\"><svg class=\"tree\"></svg>\n<svg class=\"lion\" viewBox=\"0 0 260 260\" role=\"img\" aria-label=\"Лев копается в подарке\">\n<path d=\"M180 190q70 10 55-55\" stroke=\"#e8a53d\" stroke-width=\"10\" fill=\"none\"/><ellipse cx=\"130\" cy=\"170\" rx=\"62\" ry=\"65\" fill=\"#e8a53d\"/>\n<g fill=\"#7b4318\"><circle cx=\"185\" cy=\"75\" r=\"22\"/><circle cx=\"180\" cy=\"99\" r=\"22\"/><circle cx=\"164\" cy=\"118\" r=\"22\"/><circle cx=\"142\" cy=\"129\" r=\"22\"/><circle cx=\"118\" cy=\"129\" r=\"22\"/><circle cx=\"96\" cy=\"118\" r=\"22\"/><circle cx=\"80\" cy=\"99\" r=\"22\"/><circle cx=\"75\" cy=\"75\" r=\"22\"/><circle cx=\"80\" cy=\"51\" r=\"22\"/><circle cx=\"96\" cy=\"32\" r=\"22\"/><circle cx=\"118\" cy=\"21\" r=\"22\"/><circle cx=\"142\" cy=\"21\" r=\"22\"/><circle cx=\"164\" cy=\"32\" r=\"22\"/><circle cx=\"180\" cy=\"51\" r=\"22\"/></g><circle cx=\"130\" cy=\"75\" r=\"55\" fill=\"#f4bd55\"/>\n<g fill=\"#3a1c08\"><circle cx=\"110\" cy=\"65\" r=\"6\"/><circle cx=\"150\" cy=\"65\" r=\"6\"/><path d=\"M119 84h22l-11 12z\"/></g><path d=\"M112 102q9 10 18-4q9 14 18 4\" stroke=\"#3a1c08\" stroke-width=\"3\" fill=\"none\"/>\n<g id=\"open\" tabindex=\"0\" role=\"button\" aria-label=\"Открыть подарок\">\n<path d=\"M70 165h120v80H70z\" fill=\"#1d8f4e\"/><path d=\"M130 165v80\" stroke=\"#ffd766\" stroke-width=\"14\"/>\n<ellipse class=\"paw\" cx=\"92\" cy=\"163\" rx=\"17\" ry=\"24\" fill=\"#f4bd55\" stroke=\"#7b4318\" stroke-width=\"3\"/><ellipse class=\"paw two\" cx=\"168\" cy=\"163\" rx=\"17\" ry=\"24\" fill=\"#f4bd55\" stroke=\"#7b4318\" stroke-width=\"3\"/>\n<path d=\"M62 170h136v16H62z\" fill=\"#27ab60\"/></g></svg>\n<div class=\"around\"></div></div><p>нажми на меня!</p></main>\n<div id=\"modal\"><div class=\"box\" role=\"dialog\" aria-modal=\"true\"><button id=\"close\" aria-label=\"Закрыть\">×</button><svg class=\"fir\"></svg>\n<p>Хочу пожелать такого здоровья, чтобы ты болела очень редко, быстро выздоравливала и вообще никакая болезнь не сломила тебя!</p>\n<p>Я стараюсь конечно в первую очередь для себя, но чтобы потом мне было не так тяжело ещё стараться и для тебя! Ещё раз люблю тебя😘</p>\n<p class=\"small\">Текст: не читай вслух: Кодовое слово: котик (надо сказать мне на ушко)</p><svg class=\"fir\"></svg></div></div>", "С Новым Годом, моя любовь!"], "nastya": ["story", "<main><h1>С Новым Годом!</h1><svg id=\"journey\" viewBox=\"0 0 400 500\"></svg><p id=\"cap\" aria-live=\"polite\">Звезда в новом году укажет тебе путь! Нажми на неё.</p></main>", "С Новым Годом!"], "elena": ["heartpage", "<main><p>Чтобы открыть пожелание, нужно одновременно нажать на половинки и соединить сердце!</p>\n<div class=\"branches\"><svg class=\"fir\"></svg><svg class=\"fir\"></svg><svg class=\"fir\"></svg></div>\n<button id=\"heart\" aria-label=\"Половинка сердца\"><svg viewBox=\"0 0 300 210\">\n<path d=\"M110 -20V55\" stroke=\"#ffe9b0\" stroke-width=\"2\"/>\n<path d=\"M150 60C130 20 60 30 60 90C60 135 110 165 150 190L138 160L162 130L138 100Z\" fill=\"#7a0818\" stroke=\"#ffb3b3\" stroke-width=\"3\"/>\n<path class=\"right\" d=\"M150 60C170 20 240 30 240 90C240 135 190 165 150 190L138 160L162 130L138 100Z\" fill=\"#7a0818\" stroke=\"#ffb3b3\" stroke-width=\"3\"/></svg></button>\n<p id=\"hint\" aria-live=\"polite\"></p>\n<div id=\"wish\" hidden><p>Любовь теперь парит в воздухе ещё сильнее!</p><p>Когда люди познают силу любви, а не любовь к силе, тогда наступает процветание. Желаем, чтобы эта сила и дальше вела вас вперёд — к новым мечтам, новым открытиям и новым радостям!</p><p>С Новым годом!😘</p></div></main>", "С Новым Годом!"], "galina": ["cozy", "<main><h1>С Новым Годом!</h1><svg id=\"room\" viewBox=\"0 0 400 520\"></svg></main>", "С Новым Годом!"]};
+function show(){
+  let raw=location.hash.slice(1);
+  try{raw=decodeURIComponent(raw)}catch(e){}
+  const k=findKey(raw),[c,html,title]=PAGES[k||'home'];
+  if(k&&location.hash!==CARDS[k].hash)history.replaceState(null,'',CARDS[k].hash);
+  document.body.className=c;document.title=k?CARDS[k].title:title;
+  all('.spark').forEach(x=>x.remove());
+  document.getElementById('app').innerHTML=html;
+  
+  scrollTo(0,0);init();if($('#journey'))nastyaScene();if($('#room'))galinaScene();
+  const box=$('#wish')||$('.center');
+  if(k&&box&&CARDS[k].giftEnabled)wrapGift(box);
+}
+addEventListener('hashchange',show);
+show();
+</script></body></html>
